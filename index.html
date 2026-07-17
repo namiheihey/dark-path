@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#050710" />
+    <title>DARK PATH — vertical slice</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">PLAYABLE VERTICAL SLICE / v0.2</p>
+          <h1>DARK PATH</h1>
+        </div>
+        <p class="tagline">闇を浄化し、汚染を清めながら道をひらく。</p>
+      </header>
+
+      <section class="stage" aria-label="ゲーム画面">
+        <canvas id="game" width="960" height="540" tabindex="0" aria-label="暗闇探索ゲーム"></canvas>
+        <div class="scanlines" aria-hidden="true"></div>
+      </section>
+
+      <footer class="help">
+        <span><kbd>WASD</kbd> / <kbd>矢印</kbd> 移動</span>
+        <span><kbd>Q</kbd> 一瞬だけ目的地方角を感知</span>
+        <span>祈壇のそばに留まると浄化</span>
+        <span>拠点で<kbd>1</kbd>いのり / <kbd>2</kbd>移動 / <kbd>3</kbd>浄化を灯貨強化</span>
+        <span>攻撃は自動</span>
+        <span><kbd>P</kbd> 一時停止</span>
+        <span><kbd>R</kbd> やり直し</span>
+        <span>スマホは左側ドラッグで移動・右側タップで方角感知</span>
+      </footer>
+    </main>
+    <script src="./game.js"></script>
+  </body>
+</html>

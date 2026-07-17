@@ -1,0 +1,118 @@
+:root {
+  color-scheme: dark;
+  --ink: #050710;
+  --panel: #0c101a;
+  --line: #30394b;
+  --text: #d8dfed;
+  --muted: #7f8ba3;
+  --amber: #ffca61;
+  --red: #ff3f5f;
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 10%, #131b2a 0, #070a12 38%, #03040a 100%);
+  color: var(--text);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  overflow-x: hidden;
+}
+
+.game-shell {
+  width: min(1120px, 100vw);
+  padding: 22px clamp(12px, 3vw, 34px) 18px;
+}
+
+.masthead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 12px;
+}
+
+.eyebrow {
+  margin: 0 0 3px;
+  color: var(--amber);
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+
+h1 {
+  margin: 0;
+  color: #edf3ff;
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1;
+  letter-spacing: .12em;
+  text-shadow: 0 0 22px rgba(255, 202, 97, .18);
+}
+
+.tagline {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: clamp(10px, 1.4vw, 13px);
+  letter-spacing: .12em;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #020308;
+  border: 1px solid #38445a;
+  box-shadow: 0 0 0 3px #080b13, 0 24px 70px rgba(0, 0, 0, .62);
+  touch-action: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  outline: none;
+}
+
+.scanlines {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: .15;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(5, 7, 16, .42) 4px);
+  mix-blend-mode: multiply;
+}
+
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 22px;
+  padding: 13px 3px 0;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .04em;
+}
+
+kbd {
+  padding: 1px 5px;
+  color: #dfe7f6;
+  background: #121928;
+  border: 1px solid #3b465b;
+  border-bottom-color: #222b3a;
+  border-radius: 2px;
+  font: inherit;
+}
+
+@media (max-width: 640px) {
+  body { place-items: start center; }
+  .game-shell { padding: 12px 8px 10px; }
+  .masthead { margin-bottom: 8px; }
+  .tagline { display: none; }
+  .help { gap: 7px 14px; }
+}
